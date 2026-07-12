@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Scrape — Contact Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◎</span>
+    <div>
+      <div class="brand-name">Field Scrape</div>
+      <div class="brand-tag">contact finder &amp; site survey</div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="panel intake">
+    <h2 class="panel-title">New survey</h2>
+    <p class="panel-hint">Drop in a website and the crawler follows its internal links — starting from the homepage, prioritizing Contact/About pages — pulling out every email and phone number it finds.</p>
+
+    <div class="single-intake">
+      <input type="text" id="urlField" class="single-url-input" placeholder="example.com">
+      <button id="startBtn" class="btn btn-primary">Start scraping</button>
+    </div>
+    <div class="advanced-toggle" id="advancedToggle">Advanced: max pages per site</div>
+    <div class="advanced-row" id="advancedRow" style="display:none;">
+      <input type="number" id="maxPages" class="pages-input" value="25" min="1" max="200">
+    </div>
+    <p class="intake-error" id="intakeError"></p>
+  </section>
+
+  <section class="panel jobs">
+    <h2 class="panel-title">Surveys</h2>
+    <div class="job-list" id="jobList"></div>
+    <p class="empty-state" id="emptyState">No surveys yet — add a URL above to start one.</p>
+  </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
